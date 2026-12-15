@@ -154,49 +154,71 @@ footer{text-align:center;color:var(--muted);font-weight:600;margin-top:28px}
 @media(prefers-reduced-motion:reduce){.panel.active{animation:none}.bar>div{transition:none}#confetti{display:none}}
 @media(max-width:520px){.grid2{grid-template-columns:1fr}.energy button span{font-size:.76rem}}
 @media(max-width:420px){.wrap{padding:20px 14px 40px}.card{padding:20px 16px;border-radius:22px}.feeling button span{font-size:.68rem}.mini-row .val{width:56px;font-size:2.1rem}.math-grid b{font-size:1.3rem}}
+
+/* calmer mobile layout */
+.wrap{padding:22px 16px 44px}
+h1{font-size:clamp(2.1rem,7.5vw,2.9rem);margin:12px 0 4px}
+.dateline{margin-bottom:10px}
+.cheer{background:transparent;border:none;padding:0 2px;margin-bottom:16px;font-size:1rem;font-weight:600;color:var(--muted)}
+.card{padding:20px 18px;border-radius:22px;margin-bottom:14px;scroll-margin-top:12px}
+.card h2{font-size:1.35rem}
+.sub{margin-bottom:14px}
+.energy button{min-height:88px}
+.target{min-width:0;padding:10px 6px}
+.target b{font-size:1.55rem}
+.lifetime{background:var(--card);color:var(--ink);border:1px solid var(--line);text-align:left;padding:16px 18px}
+.life-head{display:flex;align-items:center;gap:14px}
+.lifetime .big{font-size:2.6rem;color:var(--blue);flex:none}
+.life-head p{margin:0;font-weight:700;line-height:1.3;opacity:1}
+.life-head p small{display:block;color:var(--muted);font-weight:600}
+.week-label{margin:14px 0 8px;font-weight:700;font-size:.95rem}
+.week-dots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0}
+.week-dots button{width:auto;height:42px;padding:0;border:2px solid var(--line);background:var(--card-2);color:var(--muted);font-size:.9rem}
+.week-dots button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+#week-note{margin:8px 0 0;color:var(--muted);font-size:.88rem;font-weight:600;opacity:1}
+.reserve{margin-top:12px;flex-wrap:nowrap}
+.reserve button{flex:1;min-height:48px;border-color:var(--line);color:var(--muted);font-size:.92rem;padding:8px}
+.reserve button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#231a00}
+.reserve-note{margin:8px 0 0;color:var(--muted);font-size:.88rem;font-weight:600;opacity:1}
+.mini-settings{border:none;margin:8px 0 0;background:transparent;border-radius:0}
+.mini-settings summary{min-height:44px;padding:6px 0;font-size:.88rem;color:var(--muted);font-weight:700}
+.mini-settings summary::after{font-size:1.1rem;color:var(--muted)}
+.mini-settings .details-body{padding:4px 0 2px}
+.mini-settings .row{display:flex;gap:10px}
+.mini-settings .row button{flex:1;min-height:48px;border-radius:999px;border:2px solid var(--line);background:var(--card-2);color:var(--ink);font-weight:800}
+.tools-head{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.15rem;margin:22px 2px 10px}
+details.tool{margin-bottom:10px;border-radius:18px}
+details.tool summary{min-height:64px;padding:14px 18px;font-size:1.05rem}
+details.tool summary small{display:block;color:var(--muted);font-weight:600;font-size:.85rem;margin-top:2px}
+details.tool .details-body{padding:2px 18px 18px;color:var(--ink)}
+@media(max-width:420px){.wrap{padding:18px 14px 40px}.card{padding:18px 16px}}
 </style>
 </head>
 <body>
 <main class="wrap">
-<span class="pill"><span class="dot"></span> Daily check-in · 30 seconds · rough numbers perfect</span>
+<span class="pill"><span class="dot"></span> Daily check-in · 30 seconds</span>
 <h1>Hey <span class="name">Abdul</span>.<br>Let’s log today.</h1>
 <p class="dateline" id="dateline"></p>
-<div class="cheer"><span id="cheer-text"></span><small>Success here is checking in and coming back fast after a miss — not replies. Replies lag weeks behind effort.</small></div>
-
-<section class="card lifetime" aria-label="Lifetime outreach">
-<div class="big" id="lifetime-num">0</div>
-<p>lifetime outreaches — this number only goes up. Adjust the starting count once, then today adds to it.</p>
-<div class="row">
-<button type="button" id="life-minus">−5 starting count</button>
-<button type="button" id="life-plus">+5 starting count</button>
-</div>
-<p style="margin-top:18px"><b>5 of the last 7 days</b> is a full week. Tap the days you showed up:</p>
-<div class="week-dots" id="week-dots" role="group" aria-label="Days shown up this week"></div>
-<p id="week-note">Week resets Monday. A quiet day is information, never a broken anything.</p>
-<div class="reserve" role="group" aria-label="Emergency reserve tokens">
-<button type="button" aria-pressed="false">Reserve token 1 — use on a hard day</button>
-<button type="button" aria-pressed="false">Reserve token 2 — no explanation needed</button>
-</div>
-</section>
+<div class="cheer"><span id="cheer-text"></span></div>
 
 <section class="card" aria-label="Today's energy and target">
 <h2>How much have you got today?</h2>
-<p class="sub">Pick honestly. The floor is 1 outreach — that alone keeps the day alive. On a red day, rest counts and the streak stays frozen.</p>
+<p class="sub">Tap one. The floor is 1 outreach — rest counts on a red day.</p>
 <div class="energy" id="energy" role="group" aria-label="Energy today">
 <button type="button" data-energy="green" aria-pressed="true"><span class="sw" style="background:#0e9f6e"></span><b>Green</b><span>Full target<br>10 · 3 · 2</span></button>
 <button type="button" data-energy="yellow" aria-pressed="false"><span class="sw" style="background:#f59e0b"></span><b>Yellow</b><span>Steady day<br>5 · 2 · 1</span></button>
-<button type="button" data-energy="red" aria-pressed="false"><span class="sw" style="background:#e05252"></span><b>Red</b><span>Floor day<br>3 · 1 · 0, rest counts</span></button>
+<button type="button" data-energy="red" aria-pressed="false"><span class="sw" style="background:#e05252"></span><b>Red</b><span>Floor day<br>3 · 1 · 0</span></button>
 </div>
 <div class="targets" id="targets" aria-label="Today's target"></div>
 </section>
 
-<section class="card" aria-label="Daily check-in">
+<section class="card" id="checkin-card" aria-label="Daily check-in">
 <div class="progress-row"><span class="step-label" id="step-label">Step 1 of 4</span><span class="hint" id="step-hint">Almost no typing</span></div>
 <div class="bar" aria-hidden="true"><div id="bar-fill"></div></div>
 
 <div class="panel active" data-panel="1">
 <h2>Connection requests sent today?</h2>
-<p class="sub" id="requests-sub">Slide to roughly the right number. One request already clears the floor.</p>
+<p class="sub" id="requests-sub">Roughly the right number is perfect.</p>
 <div class="big-num"><b id="requests-num">0</b><span>requests</span></div>
 <div class="slider-row">
 <button class="step-btn" type="button" data-stepper="requests:-1" aria-label="One fewer request">−</button>
@@ -208,7 +230,7 @@ footer{text-align:center;color:var(--muted);font-weight:600;margin-top:28px}
 
 <div class="panel" data-panel="2">
 <h2>Follow-ups &amp; referral asks</h2>
-<p class="sub">Warm people first. Empty ask slots become a coffee-chat invite or a comment warm-up — never a cold referral blast.</p>
+<p class="sub">Warm people first.</p>
 <p class="field-label">Follow-up pings sent</p>
 <div class="mini-row"><div class="val" id="followups-num">0</div>
 <div class="slider-row">
@@ -223,12 +245,11 @@ footer{text-align:center;color:var(--muted);font-weight:600;margin-top:28px}
 <input type="range" id="asks" min="0" max="6" step="1" value="0" aria-label="Referral asks made">
 <button class="step-btn" type="button" data-stepper="asks:1" aria-label="One more referral ask">+</button>
 </div></div>
-<div class="callout">Cadence: follow-up 1 at +5 business days, follow-up 2 seven days after that, then they’re <b>released, not rejected</b>. One active ask per company.</div>
 </div>
 
 <div class="panel" data-panel="3">
 <h2>Anything come back?</h2>
-<p class="sub">Accepts, replies, referrals, interviews — or a quiet day. Quiet is the statistical default, explained below.</p>
+<p class="sub">Or a quiet day — quiet is normal.</p>
 <p class="field-label">Replies or accepts</p>
 <div class="options" id="replies-options" role="group" aria-label="Replies or accepts">
 <button type="button" data-value="None yet" aria-pressed="true"><span class="tick">✓</span>None yet</button>
@@ -277,7 +298,7 @@ footer{text-align:center;color:var(--muted);font-weight:600;margin-top:28px}
 <p class="field-label">Your streak</p>
 <div class="streak-row">
 <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><path d="M17 1c2 7-6 10-6 17a6.5 6.5 0 0 0 13 0c0-3-1.6-5-3-7 4.5 2.4 7 6.4 7 11A11 11 0 0 1 6 22C6 12 15 8 17 1z" fill="#f59e0b"/><path d="M17 16c1.2 3.4-3 4.8-3 8a3.4 3.4 0 0 0 6.8 0c0-3-2.6-4.4-3.8-8z" fill="#fde68a"/></svg>
-<div class="streak-text">Day <span id="streak-inline">1</span> in a row<small>Missed a day? Use a reserve token or restart at 1. Either way, coming back is the win.</small></div>
+<div class="streak-text">Day <span id="streak-inline">1</span> in a row<small>Missed a day? Restart at 1 — coming back is the win.</small></div>
 <div class="streak-controls">
 <button class="step-btn" type="button" id="streak-minus" aria-label="One day less on streak">−</button>
 <b id="streak-num">1</b>
@@ -303,9 +324,38 @@ footer{text-align:center;color:var(--muted);font-weight:600;margin-top:28px}
 </div>
 </section>
 
-<section class="card" aria-label="Silence is math">
-<h2>Silence is math</h2>
-<p class="sub">Slide to this week’s sends. Even at healthy reply rates, quiet weeks are common — that’s probability, not a verdict on you.</p>
+<section class="card lifetime" aria-label="Your progress">
+<div class="life-head"><div class="big" id="lifetime-num">0</div><p>lifetime outreaches<small>Only goes up. Today adds to it.</small></p></div>
+<p class="week-label">This week — 5 of 7 days is a full week</p>
+<div class="week-dots" id="week-dots" role="group" aria-label="Days shown up this week"></div>
+<p id="week-note">Tap the days you showed up. A quiet day is never a broken anything.</p>
+<div class="reserve" role="group" aria-label="Emergency reserve passes">
+<button type="button" aria-pressed="false">Reserve pass 1</button>
+<button type="button" aria-pressed="false">Reserve pass 2</button>
+</div>
+<p class="reserve-note">2 free passes a week for hard days. No explanation needed.</p>
+<details class="mini-settings"><summary>Adjust starting count</summary>
+<div class="details-body"><div class="row">
+<button type="button" id="life-minus">−5</button>
+<button type="button" id="life-plus">+5</button>
+</div></div></details>
+</section>
+
+<h2 class="tools-head">More tools</h2>
+<details class="tool" aria-label="Today's missions"><summary><span>Today’s missions<small>5 small targeting moves</small></span></summary><div class="details-body">
+<p class="sub">Tap as you go. Partial credit is real credit.</p>
+<div id="missions">
+<button type="button" class="mission" aria-pressed="false"><span class="box">✓</span><span><b>3 alumni</b><span>Same school, now at a target company. Shared school is the warmest cold open there is.</span></span></button>
+<button type="button" class="mission" aria-pressed="false"><span class="box">✓</span><span><b>2 engineers who posted this week</b><span>Active posters actually see requests — and you have something real to reference.</span></span></button>
+<button type="button" class="mission" aria-pressed="false"><span class="box">✓</span><span><b>1 stretch company</b><span>The one that feels too big. One a day keeps ambition in the mix.</span></span></button>
+<button type="button" class="mission" aria-pressed="false"><span class="box">✓</span><span><b>Warm-up 1: comment, then connect</b><span>Leave a genuine comment on their post, then send the request the same day. Comment-first outreach lifts acceptance roughly 27% → 41%.</span></span></button>
+<button type="button" class="mission" aria-pressed="false"><span class="box">✓</span><span><b>Warm-up 2: comment, then connect</b><span>Same move, second person. Specific beats flattering — add one real thought.</span></span></button>
+</div>
+<p class="ok-note" id="mission-note" role="status"></p>
+</div></details>
+
+<details class="tool" aria-label="Silence is math"><summary><span>Silence is math<small>Why quiet weeks are normal</small></span></summary><div class="details-body">
+<p class="sub">Slide to this week’s sends. Quiet weeks happen even at healthy reply rates.</p>
 <div class="big-num"><b id="math-sends">50</b><span>sends this week</span></div>
 <div class="slider-row">
 <button class="step-btn" type="button" id="math-minus" aria-label="Fewer sends">−</button>
@@ -319,24 +369,10 @@ footer{text-align:center;color:var(--muted);font-weight:600;margin-top:28px}
 </div>
 <div class="callout" id="math-callout"></div>
 <p class="muted small" style="margin-top:12px">0 replies on 10 sends is the normal outcome, not a verdict. At a 6% reply rate it happens about 54% of the time. Judge the sends you control; replies arrive on a lag.</p>
-</section>
+</div></details>
 
-<section class="card" aria-label="Today's missions">
-<h2>Today’s missions</h2>
-<p class="sub">Three targeting missions, two warm-ups. Tap as you go — partial credit is real credit.</p>
-<div id="missions">
-<button type="button" class="mission" aria-pressed="false"><span class="box">✓</span><span><b>3 alumni</b><span>Same school, now at a target company. Shared school is the warmest cold open there is.</span></span></button>
-<button type="button" class="mission" aria-pressed="false"><span class="box">✓</span><span><b>2 engineers who posted this week</b><span>Active posters actually see requests — and you have something real to reference.</span></span></button>
-<button type="button" class="mission" aria-pressed="false"><span class="box">✓</span><span><b>1 stretch company</b><span>The one that feels too big. One a day keeps ambition in the mix.</span></span></button>
-<button type="button" class="mission" aria-pressed="false"><span class="box">✓</span><span><b>Warm-up 1: comment, then connect</b><span>Leave a genuine comment on their post, then send the request the same day. Comment-first outreach lifts acceptance roughly 27% → 41%.</span></span></button>
-<button type="button" class="mission" aria-pressed="false"><span class="box">✓</span><span><b>Warm-up 2: comment, then connect</b><span>Same move, second person. Specific beats flattering — add one real thought.</span></span></button>
-</div>
-<p class="ok-note" id="mission-note" role="status"></p>
-</section>
-
-<section class="card" aria-label="Find warm people">
-<h2>Find warm people</h2>
-<p class="sub">Build a LinkedIn people search. You review and send everything yourself — nothing is scraped or auto-sent.</p>
+<details class="tool" aria-label="Find warm people"><summary><span>Find warm people<small>LinkedIn search builder</small></span></summary><div class="details-body">
+<p class="sub">Build a LinkedIn search. You review and send everything yourself.</p>
 <div class="grid2">
 <div><label class="lab" for="f-company">Company</label><input class="text-input" id="f-company" type="text" placeholder="e.g. Stripe" autocomplete="off"></div>
 <div><label class="lab" for="f-school">Your school</label><input class="text-input" id="f-school" type="text" placeholder="e.g. Northeastern" autocomplete="off"></div>
@@ -359,11 +395,10 @@ footer{text-align:center;color:var(--muted);font-weight:600;margin-top:28px}
 <li><b>Recruiters last</b> — flooded inboxes; an engineer referral beats a cold recruiter ping.</li>
 </ul>
 <div class="callout">Free LinkedIn allows only about <b>3 personalized notes a month</b> — save notes for your warmest targets. Let your headline carry the rest: <b>school + target role</b> (e.g. “MS Software Engineering, [School] · seeking new-grad SWE roles”).</div>
-</section>
+</div></details>
 
-<section class="card" aria-label="Message builder">
-<h2>Message builder</h2>
-<p class="sub">Fill the blanks, copy, send. Guardrails built in: a specific job link, an easy out, no banned phrases.</p>
+<details class="tool" aria-label="Message builder"><summary><span>Message builder<small>Copy-ready messages, guardrails built in</small></span></summary><div class="details-body">
+<p class="sub">Fill the blanks, copy, send.</p>
 <label class="lab" for="m-type">Message type</label>
 <select class="big-select" id="m-type">
 <option value="connect">Connection note (keep under 200 characters)</option>
@@ -393,10 +428,9 @@ footer{text-align:center;color:var(--muted);font-weight:600;margin-top:28px}
 <li><b>An escape hatch</b> — “No worries at all if not” doubles as respect and reply-bait.</li>
 <li><b>Profile matches resume</b> — they will click through before deciding.</li>
 </ul>
-</section>
+</div></details>
 
-<details>
-<summary>Cadence rules — when to follow up, when to let go</summary>
+<details class="tool" aria-label="Cadence rules"><summary><span>Cadence rules<small>When to follow up, when to let go</small></span></summary>
 <div class="details-body">
 <ul class="plain-list">
 <li><b>Follow-up 1:</b> +5 business days after the first message. Short, friendly, restate the role.</li>
@@ -409,9 +443,8 @@ footer{text-align:center;color:var(--muted);font-weight:600;margin-top:28px}
 </div>
 </details>
 
-<section class="card" aria-label="Win wall">
-<h2>Win wall</h2>
-<p class="sub">Tap milestones as they land. A polite no counts — it means a human read, considered, and replied.</p>
+<details class="tool" aria-label="Win wall"><summary><span>Win wall<small>Milestones and your week</small></span></summary><div class="details-body">
+<p class="sub">Tap milestones as they land. A polite no counts — a human read and replied.</p>
 <div class="badges" id="badges" role="group" aria-label="Milestones">
 <button type="button" aria-pressed="false">First accept</button>
 <button type="button" aria-pressed="false">First reply</button>
@@ -426,11 +459,10 @@ footer{text-align:center;color:var(--muted);font-weight:600;margin-top:28px}
 <p class="field-label">This week, Mon–Fri</p>
 <p class="sub" style="margin-bottom:0">Tap a day to shade it by effort. Blank just means blank — it never turns red.</p>
 <div class="heat" id="heat" role="group" aria-label="Weekday effort heatmap"></div>
-</section>
+</div></details>
 
-<section class="card" id="friday-card" aria-label="Friday ritual">
-<h2>Friday ritual</h2>
-<p class="sub" id="friday-sub">Five minutes, once a week. Close the week on purpose instead of drifting out of it.</p>
+<details class="tool" id="friday-card" aria-label="Friday ritual"><summary><span>Friday ritual<small>5 minutes, once a week</small></span></summary><div class="details-body">
+<p class="sub" id="friday-sub">Five minutes, once a week.</p>
 <label class="lab" for="fr-win">One win this week</label>
 <input class="text-input" id="fr-win" type="text" placeholder="Small counts. Specific beats big." autocomplete="off">
 <label class="lab" for="fr-lesson">One thing silence taught me</label>
@@ -439,7 +471,7 @@ footer{text-align:center;color:var(--muted);font-weight:600;margin-top:28px}
 <input class="text-input" id="fr-tweak" type="text" placeholder="One change only — that’s how you learn what worked" autocomplete="off">
 <button class="wide-btn" type="button" id="fr-copy">Copy Friday summary for Haseeb</button>
 <p class="copy-note" id="fr-note" role="status"></p>
-</section>
+</div></details>
 
 <footer>One check-in a day. Come back fast after misses.<br>That’s the whole job here.</footer>
 </main>
@@ -467,7 +499,7 @@ var CHEERS=[
 var now=new Date(),day=now.getDay(),isWeekend=(day===0||day===6);
 var ENERGY={green:{requests:10,followups:3,asks:2,label:"Green"},yellow:{requests:5,followups:2,asks:1,label:"Yellow"},red:{requests:3,followups:1,asks:0,label:"Red"}};
 var state={requests:0,followups:0,asks:0,replies:"None yet",news:"Nothing yet",feeling:null,streak:1,energy:isWeekend?"yellow":"green",comeback:false,lifeBase:0,missions:0};
-var step=1;
+var step=1,firstGo=true;
 function $(id){return document.getElementById(id)}
 function target(){return ENERGY[state.energy]}
 function actions(){return state.requests+state.followups+state.asks}
@@ -475,7 +507,7 @@ function actions(){return state.requests+state.followups+state.asks}
 $("dateline").textContent=now.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+(isWeekend?" · Weekend — yellow day by default, anything extra is bonus.":"");
 var doy=Math.floor((now-new Date(now.getFullYear(),0,0))/86400000);
 $("cheer-text").textContent=CHEERS[doy%CHEERS.length];
-if(day===5){$("friday-card").classList.add("friday-hot");$("friday-sub").textContent="It’s Friday — this is today’s ritual. Five minutes, then the week is closed on purpose."}
+if(day===5){$("friday-card").classList.add("friday-hot");$("friday-card").open=true;$("friday-sub").textContent="It’s Friday — this is today’s ritual. Five minutes, then the week is closed on purpose."}
 
 /* energy + targets */
 function renderTargets(){
@@ -565,7 +597,7 @@ function goStep(n){
   $("back-btn").hidden=(n===1||n===5);
   $("nav").style.display=n===5?"none":"flex";
   $("next-btn").textContent=n===4?"Finish check-in ✓":"Continue";
-  window.scrollTo({top:0,behavior:"smooth"});
+  if(!firstGo)$("checkin-card").scrollIntoView({behavior:"smooth",block:"start"});firstGo=false;
 }
 $("next-btn").addEventListener("click",function(){if(step<4)goStep(step+1);else finish()});
 $("back-btn").addEventListener("click",function(){if(step>1)goStep(step-1)});
